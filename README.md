@@ -1,4 +1,4 @@
-# 🚒 FireOPS-GeoFS
+# 🚒 FireOPS-GeoFS Addon
 
 > **Aerial Firefighting Add-on for GeoFS Flight Simulator**  
 > *Pre-Alpha / Work in Progress*
