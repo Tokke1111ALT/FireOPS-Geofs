@@ -1,6 +1,6 @@
 (function() {
     if (typeof geofs === 'undefined' || typeof V3 === 'undefined') {
-        console.error("❌ GeoFS engine niet gevonden!");
+        console.error("❌ GeoFS engine not found!");
         return;
     }
 
