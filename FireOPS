@@ -13,14 +13,14 @@
     const gameState = {
         waterLevel: 100,           // 0-100%
         maxWater: 100,
-        waterPerDrop: 10,          // Verbruik per drop
-        scoopRate: 2,              // % per seconde tijdens scooping
+        waterPerDrop: 10,          // Usage per drop
+        scoopRate: 2,              // % per second while scooping
         isScooping: false,
         score: 0,
         firesExtinguished: 0,
         hudVisible: true,
         lastWarningTime: 0,
-        engineHeat: 0,             // Oververhitting door vuur
+        engineHeat: 0,             // overheat by fire
         maxHeat: 100
     };
 
@@ -79,11 +79,11 @@
         }
         hud.style.display = 'block';
 
-        // Water level kleur
+        // Water level color
         let waterColor = gameState.waterLevel > 50 ? '#00ff00' : 
                          gameState.waterLevel > 25 ? '#ffaa00' : '#ff0000';
         
-        // Heat kleur
+        // Heat color
         let heatColor = gameState.engineHeat < 50 ? '#00aaff' : 
                         gameState.engineHeat < 80 ? '#ffaa00' : '#ff0000';
 
@@ -121,7 +121,7 @@
     }
 
     // ==========================================
-    // FIRE CLASS (met intensity & spreading)
+    // FIRE CLASS (with intensity & spreading)
     // ==========================================
     class GeoFSFire {
         constructor(lla, intensity = 50) {
@@ -133,7 +133,7 @@
             this.lastSpreadTime = 0;
             this.size = intensity > 70 ? 5.0 : 3.0;
             
-            // Vuur Billboard
+            // Fire Billboard
             const tex = intensity > 70 ? fireTexLarge : fireTexSmall;
             this.billboard = new geofs.api.billboard(this.lla, tex, {
                 scale: this.size,
@@ -141,7 +141,7 @@
                 distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 50000)
             });
 
-            // Rook Emitter (met wind effect)
+            // Smoke Emitter (met wind effect)
             const windDir = weather ? weather.currentWindDirection : 0;
             const windRad = windDir * Math.PI / 180;
             const smokeDir = [Math.sin(windRad) * 5, Math.cos(windRad) * 5, 15];
@@ -166,7 +166,7 @@
             
             this.age += dt;
             
-            // Fire spreading - elke 30 seconden een kans om uit te breiden
+            // Fire spreading - every 30 seconds a change to expand
             if (this.age - this.lastSpreadTime > 30 && this.intensity > 60) {
                 if (Math.random() < 0.3 && activeFires.length < 20) { // Max 20 fires
                     this.spread();
@@ -174,14 +174,14 @@
                 }
             }
             
-            // Langzaam groeien
+            // Slow growing
             if (this.intensity < this.maxIntensity) {
                 this.intensity += dt * 0.5;
             }
         }
 
         spread() {
-            // Spawn nieuw vuur binnen 50-150 meter
+            // Spawn new fire within 50-150 meter
             const angle = Math.random() * Math.PI * 2;
             const distance = 50 + Math.random() * 100;
             const dx = Math.cos(angle) * distance;
@@ -212,7 +212,7 @@
             this.billboard.destroy();
             this.smoke.turnOff();
             
-            // Stoom explosie
+            // Steam explosion
             new geofs.fx.ParticleEmitter({
                 location: this.lla,
                 duration: 1500,
@@ -227,12 +227,12 @@
                 direction: [0, 0, 1]
             });
 
-            // Score berekening (groter vuur = meer punten)
+            // Score calculation (big fire = more points)
             const points = Math.floor(this.intensity / 10) + 10;
             gameState.score += points;
             gameState.firesExtinguished++;
             
-            console.log(`%c✅ BRAND GEBLUST! +${points} punten`, "color: lime; font-size: 16px; font-weight: bold;");
+            console.log(`%c✅ Fire Extinguished! +${points} punten`, "color: lime; font-size: 16px; font-weight: bold;");
             setTimeout(() => { this.smoke.destroy(); }, 6000);
         }
 
@@ -317,7 +317,7 @@
         // Random intensity
         const intensity = 30 + Math.random() * 70;
         activeFires.push(new GeoFSFire(targetLla, intensity));
-        console.log(`%c🔥 Brand gestart! (Intensity: ${Math.round(intensity)}%)`, "color: orange; font-weight: bold;");
+        console.log(`%c🔥 Fire started! (Intensity: ${Math.round(intensity)}%)`, "color: orange; font-weight: bold;");
     }
 
     function dropWaterBomb() {
@@ -326,7 +326,7 @@
         
         // Check water level
         if (gameState.waterLevel < gameState.waterPerDrop) {
-            console.log("%c⚠️ Niet genoeg water! Ga scoopen bij een meer.", "color: red; font-weight: bold;");
+            console.log("%c⚠️ Not enough water! Go scoopen by a lake", "color: red; font-weight: bold;");
             playWarning();
             return;
         }
@@ -346,17 +346,17 @@
         }
         
         gameState.waterLevel -= gameState.waterPerDrop;
-        console.log(`%c💧 Water gedropt! (${Math.round(gameState.waterLevel)}% over)`, "color: cyan;");
+        console.log(`%c💧 Water dropped! (${Math.round(gameState.waterLevel)}% over)`, "color: cyan;");
     }
 
     // ==========================================
-    // SCOOTING (Water oppakken)
+    // SCOOTING (Water scooping)
     // ==========================================
     function checkScooping() {
         let ac = geofs.aircraft.instance;
         if (!ac) return;
         
-        // Check of we laag over water vliegen
+        // Check if we fly low above water
         const altitude = ac.llaLocation[2];
         const groundAlt = geofs.api.getFastTerrainElevation(ac.llaLocation);
         const agl = altitude - groundAlt;
@@ -392,7 +392,7 @@
         } else {
             if (gameState.isScooping) {
                 gameState.isScooping = false;
-                console.log("%c🌊 Scooping gestopt", "color: #00aaff;");
+                console.log("%c🌊 Scooping stopped", "color: #00aaff;");
             }
         }
     }
@@ -404,7 +404,7 @@
         let ac = geofs.aircraft.instance;
         if (!ac) return;
         
-        // Check afstand tot dichtstbijzijnde brand
+        // Check distance tot closesed fire
         let minDist = Infinity;
         for (let fire of activeFires) {
             if (!fire.active) continue;
@@ -421,7 +421,7 @@
             gameState.engineHeat = Math.max(0, gameState.engineHeat - dt * 5);
         }
         
-        // Warning bij oververhitting
+        // Warning by overheat
         if (gameState.engineHeat > 80) {
             const now = performance.now();
             if (now - gameState.lastWarningTime > 3000) {
