@@ -61,7 +61,7 @@ Transform your **[GeoFS](https://www.geo-fs.com/)** flight simulation experience
 ---
 ## Progress and Future Ideas
 
-- [ ] Better visuals. (Fire visuals finished not yet published
+- [ ] Better visuals. (Fire visual finished not yet published)
 - [ ] Missions
 - [ ] Forest burns
 - [ ] Bambibucket
