@@ -53,9 +53,19 @@ Transform your **[GeoFS](https://www.geo-fs.com/)** flight simulation experience
 ---
 
 ## ⚙️ Gameplay Mechanics
+
 1. **Fire Intensity & Growth:** Fires start with random intensity (30% to 100%). Over time, intense fires grow larger and can trigger additional spot fires nearby.
 2. **Water Bombs:** Each drop releases multiple water bomblets. Direct hits reduce fire intensity by 40 points per bomb.
 3. **Engine Overheating:** Maintaining a distance of less than 100 meters from an active burn zone accumulates engine heat. Cool off by increasing distance.
+
+---
+## Progress and Future Ideas
+
+- [ ] Better visuals. (Fire visuals finished not yet published
+- [ ] Missions
+- [ ] Forest burns
+- [ ] Bambibucket
+- [ ] Fire retardant powder
 
 ---
 
@@ -75,4 +85,6 @@ Transform your **[GeoFS](https://www.geo-fs.com/)** flight simulation experience
 * Created with assistive AI tooling. Qwen AI
 
 ## Quick Note
+If u want to collaborate don't hesitate to send me a message, all the help is welcome.
+
 This is made with help of AI, Just to but the base form out in the open for others to enjoy and improve. The README.md also made with AI so could be some mistakes here.
