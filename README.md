@@ -24,7 +24,7 @@ Transform your **[GeoFS](https://www.geo-fs.com/)** flight simulation experience
 | :---: | :--- | :--- |
 | **`B`** | **Spawn Fire** | Spawns a new fire 300 meters ahead of your current flight path. |
 | **`Z`** | **Drop Water** | Releases a water payload (uses 10% water per drop). |
-| **` `** | **Scoop Water** | Fly low over water to automatically start scooping (5m–30m altitude). |
+| **`C`** | **Scoop Water** | Fly low over water to automatically start scooping (5m–30m altitude). |
 | **`V`** | **Toggle HUD** | Show or hide the firefighting operational overlay. |
 | **`X`** | **Clear All** | Resets active fires, water bombs, and clears current score/stats. |
 
