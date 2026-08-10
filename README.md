@@ -41,7 +41,7 @@ Transform your **[GeoFS](https://www.geo-fs.com/)** flight simulation experience
 3. Copy the full script content from [`fireops.js`](./fireops.js).
 4. Paste it into the console and press **Enter**.
 5. You should see the console confirmation:  
-   `✅ FIREFIGHTING SIMULATOR GEACTIVEERD!`
+   `✅ FIREFIGHTING SIMULATOR ACTIVATED!`
 
 ### Option 2: Tampermonkey / Userscript
 
